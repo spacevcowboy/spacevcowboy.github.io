@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adnan Khan | Web Developer &amp; Penetration Tester</title>
+<meta name="description" content="Adnan Khan: freelance web developer and aspiring red teamer / penetration tester based in Lucknow, India.">
+<script>
+/* set theme before first paint so there is no flash */
+(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}
+if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+document.documentElement.setAttribute("data-theme",t)})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f6f4;--fg:#0a0a0a;--mute:#6a6a6a;--line:#dcdcd8;--card:#ffffff;--soft:#ececea;--bar:#d6d6d2;
+  --serif:"Anthropic Serif","Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Anthropic Sans",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  color-scheme:light}
+:root[data-theme=dark]{
+  --bg:#000;--fg:#fff;--mute:#9a9a9a;--line:#2a2a2a;--card:#0a0a0a;--soft:#141414;--bar:#2a2a2a;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.7 var(--serif);-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1000px,100% - 40px);margin:0 auto}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:center;gap:32px;height:64px;flex-wrap:wrap}
+.logo{font:500 1.3rem var(--serif);text-decoration:none}
+.links{display:flex;align-items:center;gap:24px;font:.9rem var(--sans)}
+.links a{text-decoration:none;color:var(--mute)}
+.links a:hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border:1px solid var(--fg);border-radius:2px;background:transparent;color:var(--fg);font:500 .9rem var(--sans);text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--soft)}
+.btn.p{background:var(--fg);color:var(--bg)}
+.btn.p:hover{opacity:.85}
+.btn.s{padding:7px 14px;font-size:.85rem}
+.tgl{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--fg);font:500 .8rem var(--sans);cursor:pointer}
+.tgl:hover{border-color:var(--fg)}
+.tgl i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--fg);background:linear-gradient(90deg,var(--fg) 50%,transparent 50%)}
+
+/* hero */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:72px 0 88px}
+.badge{display:inline-flex;gap:10px;margin-top:28px;padding:5px 14px;border:1px solid var(--line);border-radius:2px;font:.78rem var(--sans);color:var(--mute)}
+.badge b{font-weight:600;color:var(--fg)}
+h1{margin:22px 0 0;font:500 clamp(2.8rem,7vw,4.4rem)/1.05 var(--serif);letter-spacing:-.015em}
+.lead{max-width:34em;margin:20px auto 0;font-size:1.15rem;color:var(--mute)}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+.soc{margin:22px 0 0;font:.88rem var(--sans);color:var(--mute)}
+.soc a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line)}
+.soc a:hover{border-color:var(--fg)}
+.soc span{margin:0 8px}
+.pic{position:relative;width:150px;aspect-ratio:4/5;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;overflow:hidden}
+.pic b{font:500 3rem var(--serif);color:var(--mute);letter-spacing:.04em}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+
+/* sections */
+.sec{padding:80px 0;border-top:1px solid var(--line);text-align:center}
+.eb{margin:0;font:600 .72rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+h2{margin:10px 0 0;font:500 clamp(1.9rem,4vw,2.5rem)/1.15 var(--serif);letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:40px}
+.card{display:flex;flex-direction:column;color:inherit;text-decoration:none;border:1px solid var(--line);background:var(--card);transition:border-color .15s}
+.card:hover{border-color:var(--fg)}
+.pv{display:flex;flex-direction:column;gap:7px;height:118px;padding:16px;border-bottom:1px solid var(--line);background:var(--soft)}
+.pv i{display:block;height:7px;border-radius:1px;background:var(--bar)}
+.pv i:first-child{background:var(--mute);opacity:.6}
+.cbody{display:flex;flex-direction:column;gap:10px;flex:1;padding:20px}
+.cbody h3{margin:0;font:500 1.4rem var(--serif)}
+.cbody p{margin:0;font-size:.95rem;line-height:1.6;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font-family:var(--sans)}
+.tags span{padding:1px 9px;border:1px solid var(--line);font-size:.74rem;color:var(--mute)}
+.cl{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 16px;font:500 .86rem var(--sans)}
+.cl .lk{border-bottom:1px solid var(--fg)}
+.cl .dt{color:var(--mute);font-weight:400}
+.cbody p.sub{font-size:.85rem;opacity:.85}
+.state{grid-column:1/-1;margin:0;font:.9rem var(--sans);color:var(--mute)}
+.state a{color:var(--fg)}
+
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:32px;margin-top:36px}
+.sk b{display:block;margin-bottom:6px;font:600 .8rem var(--sans);letter-spacing:.04em}
+.sk span{font-size:.95rem;color:var(--mute)}
+
+.cbox{margin-top:0;padding:48px;border:1px solid var(--line);background:var(--card)}
+.cbox h2{margin-top:10px}
+.cbox .lead{margin-top:12px}
+.cd{margin-top:26px;display:grid;gap:2px;font-size:.98rem}
+.cd a{text-decoration:none;border-bottom:1px solid var(--line)}
+.cd a:hover{border-color:var(--fg)}
+
+footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:.82rem;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px}
+footer{text-align:center;font-family:var(--sans)}
+
+@media(max-width:820px){
+  .hero{padding:48px 0 64px}
+  .links a:not(.btn){display:none}
+  .cbox{padding:30px 22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Adnan Khan</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="Adnan_Khan_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <button type="button" class="tgl" id="theme" aria-label="Switch to dark mode"><i></i><span id="tlabel">Dark</span></button>
+      <a class="btn s" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="pic"><b>AK</b><img id="pfp-img" alt="Adnan Khan" hidden></div>
+    <div class="badge"><b>Available</b><span>Freelance web projects</span></div>
+      <h1>Adnan Khan</h1>
+      <p class="lead" id="bio"></p>
+      <div class="ctas">
+        <a class="btn p" href="#projects">View projects</a>
+        <a class="btn" href="Adnan_Khan_Resume.pdf" download>Download résumé</a>
+        <a class="btn" id="mail1" href="#">Email me</a>
+      </div>
+      <p class="soc"><a id="gh1" target="_blank" rel="noopener">GitHub</a><span>&middot;</span><a id="li1" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+
+  <section class="sec" id="projects">
+    <div class="wrap">
+      <p class="eb">Projects <span id="count"></span></p>
+      <h2>Things I've built</h2>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="skills">
+    <div class="wrap">
+      <p class="eb">Skills</p>
+      <h2>What I work with</h2>
+      <div class="sk">
+        <div><b>Operating systems</b><span>Kali Linux, Ubuntu, Arch Linux, Windows</span></div>
+        <div><b>Virtualization and labs</b><span>VirtualBox, VMware, Docker, SIEM (Wazuh)</span></div>
+        <div><b>Security and testing</b><span>Nmap, Wireshark, Burp Suite, DVWA</span></div>
+        <div><b>Scripting and tools</b><span>Python, Bash, Git and GitHub</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="cbox">
+        <p class="eb">Contact</p>
+        <h2>Let's talk</h2>
+        <p class="lead">Need a website built? Send me a message.</p>
+        <div class="ctas">
+          <a class="btn p" id="mail2" href="#">Email me</a>
+          <a class="btn" href="Adnan_Khan_Resume.pdf" download>Download résumé</a>
+        </div>
+        <div class="cd">
+          <span id="phone"></span>
+          <span><a id="li2" target="_blank" rel="noopener"></a></span>
+          <span><a id="gh2" target="_blank" rel="noopener"></a> &nbsp;&middot;&nbsp; <a id="ig" target="_blank" rel="noopener"></a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>&copy; <span id="yr"></span> Adnan Khan</span><span>Lucknow, India</span></div></footer>
+
+<script>
+const CONFIG={
+  githubUser:"spacevcowboy",
+  bio:"Aspiring red teamer / penetration tester and freelance web developer based in Lucknow, India. I build websites and study how to break them. I also like retro tech, computers and video games.",
+  email:{user:"thehomieadnan",domain:"gmail",tld:"com"},
+  phone:["+91","75720","67933"],
+  linkedin:"https://www.linkedin.com/in/adnankhan141/",
+  instagram:"thehomienaan"
+};
+/* repos to keep off the site (names, any case). The website repo and forks are skipped automatically. */
+const HIDE=[];
+
+const $=s=>document.querySelector(s);
+const h=(t,a,...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a||{}))x==="class"?e.className=v:v!=null&&e.setAttribute(x,v);k.flat().forEach(c=>c!=null&&c!==""&&e.append(c.nodeType?c:document.createTextNode(c)));return e};
+const gh="https://github.com/"+CONFIG.githubUser,E=CONFIG.email,P=CONFIG.phone;
+const mail=E.user+"@"+E.domain+"."+E.tld,li=CONFIG.linkedin.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"");
+
+/* text + contact (email is assembled here so it is not sitting in the HTML) */
+$("#bio").textContent=CONFIG.bio;$("#yr").textContent=new Date().getFullYear();
+["#mail1","#mail2"].forEach(s=>$(s).href="mailto:"+mail);
+["#gh1","#gh2"].forEach(s=>$(s).href=gh);$("#gh2").textContent="github.com/"+CONFIG.githubUser;
+["#li1","#li2"].forEach(s=>$(s).href=CONFIG.linkedin);$("#li2").textContent=li;
+$("#ig").href="https://instagram.com/"+CONFIG.instagram;$("#ig").textContent="@"+CONFIG.instagram;
+$("#phone").textContent=P[0]+" "+P.slice(1).join(" ");
+
+/* projects: every public repo (not forks, not the website repo), with the start of its README as the intro */
+const tmo=(p,ms)=>{let t;return Promise.race([p,new Promise((_,r)=>t=setTimeout(()=>r(new Error("timeout")),ms))]).finally(()=>clearTimeout(t))};
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function summary(md,max=300){
+  const ps=[];let cur=[],code=false;const fl=()=>{if(cur.length){ps.push(cur.join(" "));cur=[]}};
+  for(const raw of md.replace(/\r/g,"").split("\n")){
+    const l=raw.trim();
+    if(/^(```|~~~)/.test(l)){code=!code;fl();continue}
+    if(code)continue;
+    if(!l){fl();continue}
+    if(/^(#|!\[|\[!\[|<|>|\||[-*+]\s|\d+\.\s|={3,}|-{3,})/.test(l)){fl();continue}
+    cur.push(l);
+  }
+  fl();
+  let out="";
+  for(const p of ps){
+    const t=p.replace(/!\[[^\]]*\]\([^)]*\)/g,"").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/<[^>]+>/g,"").replace(/`/g,"").replace(/(\*\*|__)(.+?)\1/g,"$2").replace(/\s+/g," ").trim();
+    if(!t)continue;out+=(out?" ":"")+t;if(out.length>=max*.6)break;
+  }
+  return out.length>max?out.slice(0,max-3).replace(/\s+\S*$/,"")+"...":out;
+}
+async function readme(r){
+  const b=`https://raw.githubusercontent.com/${CONFIG.githubUser}/${r.name}/${r.default_branch}/`;
+  for(const f of["README.md","readme.md","Readme.md"]){try{const x=await tmo(fetch(b+f),8000);if(x.ok)return await x.text()}catch(e){}}
+  return "";
+}
+async function load(){
+  const res=await tmo(fetch(`https://api.github.com/users/${CONFIG.githubUser}/repos?per_page=100&type=owner&sort=created&direction=desc`),10000);
+  if(!res.ok)throw new Error(res.status===403||res.status===429?"rate":"http-"+res.status);
+  const me=CONFIG.githubUser.toLowerCase(),hid=HIDE.map(n=>n.toLowerCase());
+  const list=(await res.json()).filter(r=>{const n=r.name.toLowerCase();return!r.fork&&!r.archived&&n!==me&&!n.endsWith(".github.io")&&!hid.includes(n)});
+  const rm=lsGet("readme-v7")||{};
+  const repos=await Promise.all(list.map(async r=>{
+    let s;const c=rm[r.name];
+    if(c&&c.p===r.pushed_at)s=c.s;else{s=summary(await readme(r));rm[r.name]={p:r.pushed_at,s}}
+    return{name:r.name,url:r.html_url,desc:r.description||"",sum:s&&s!==r.description?s:"",lang:r.language||"",topics:r.topics||[],date:(r.pushed_at||"").slice(0,10)};
+  }));
+  lsSet("readme-v7",rm);lsSet("last-v7",{repos});
+  return repos;
+}
+const grid=$("#grid");
+const card=r=>{
+  const tags=[r.lang,...r.topics].filter(Boolean).slice(0,5);
+  return h("a",{class:"card",href:r.url,target:"_blank",rel:"noopener"},
+    h("div",{class:"cbody"},
+      h("h3",{},r.name),
+      r.sum?h("p",{},r.sum):null,
+      r.desc?h("p",{class:r.sum?"sub":""},r.desc):null,
+      !r.sum&&!r.desc?h("p",{},"No README yet."):null,
+      tags.length?h("div",{class:"tags"},tags.map(t=>h("span",{},t))):null,
+      h("div",{class:"cl"},h("span",{class:"lk"},"View repo \u2192"),h("span",{class:"dt"},"updated "+r.date))));
+};
+function show(repos,note){
+  grid.replaceChildren(...(note?[h("p",{class:"state"},note)]:[]),...repos.map(card));
+  if(!repos.length&&!note)grid.replaceChildren(h("p",{class:"state"},"No public repos yet."));
+  $("#count").textContent=repos.length?"\u00b7 "+repos.length:"";
+}
+function why(e){const m=e&&e.message;
+  if(m==="timeout")return"timed out.";
+  if(e instanceof TypeError)return"blocked or offline (ad-blocker or privacy extension?).";
+  if(m==="rate")return"GitHub rate limit hit, try again later.";
+  if(m==="http-404")return"user not found, check githubUser.";
+  return"failed ("+m+").";}
+async function run(){
+  grid.replaceChildren(h("p",{class:"state"},"Loading repos from GitHub..."));
+  try{show(await load())}catch(e){
+    const c=lsGet("last-v7");
+    if(c&&c.repos)return show(c.repos,"Offline, showing the last saved list. "+why(e));
+    const retry=h("a",{href:"#"},"Retry");
+    retry.addEventListener("click",ev=>{ev.preventDefault();run()});
+    grid.replaceChildren(h("p",{class:"state"},"Couldn't reach GitHub: "+why(e)+" ",retry," or ",h("a",{href:gh,target:"_blank",rel:"noopener"},"open my GitHub"),"."));
+  }
+}
+run();
+
+/* theme switch */
+(function(){
+  const b=$("#theme"),l=$("#tlabel"),r=document.documentElement;
+  const sync=()=>{const d=r.dataset.theme==="dark";l.textContent=d?"Light":"Dark";b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode")};
+  sync();
+  b.addEventListener("click",()=>{const n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}sync()});
+})();
+
+/* profile picture: tries the usual file names, keeps the AK initials if none exist */
+(function(){
+  const img=$("#pfp-img"),names=["profile.png","profile.jpg","profile.jpeg","profile.webp","profile.gif","Profile.png","Profile.jpg","Profile.jpeg","Profile.gif"];
+  let i=0;
+  img.onload=()=>{img.hidden=false};
+  img.onerror=()=>{if(i<names.length)img.src=names[i++]};
+  img.onerror();
+})();
+</script>
+</body>
+</html>
